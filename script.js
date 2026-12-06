@@ -27,7 +27,7 @@ buttons.forEach((button) => {
 if (continueBtn) {
   continueBtn.addEventListener("click", () => {
     alert(
-      "bypass tool: when payment has collected. tool start to bypass account suspension."
+      "Plan selected. This tool will help you unban your Free Fire ID by preparing an appeal for official Garena support."
     );
   });
 }
