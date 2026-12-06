@@ -3,4 +3,4 @@ Allow: /
 Disallow: /payment.html
 Disallow: /request.html
 
-Sitemap: https://unbanffid.online/sitemap.xml
+Sitemap: https://www.unbanffid.online/sitemap.xml

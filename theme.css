@@ -550,6 +550,133 @@ body {
   color: #8b93a1;
 }
 
+/* ---------- Guide article ---------- */
+.guide {
+  max-width: 760px;
+  margin: 0 auto;
+}
+
+.guide h1 {
+  font-size: clamp(28px, 4.4vw, 40px);
+  line-height: 1.16;
+  letter-spacing: -0.02em;
+  margin: 14px 0 14px;
+}
+
+.guide h2 {
+  font-size: clamp(20px, 2.8vw, 25px);
+  line-height: 1.25;
+  letter-spacing: -0.01em;
+  margin: 34px 0 10px;
+}
+
+.guide p,
+.guide li {
+  color: var(--muted);
+  font-size: 15.5px;
+}
+
+.guide p {
+  margin-bottom: 12px;
+}
+
+.guide-lede {
+  font-size: 17px !important;
+  color: var(--text) !important;
+}
+
+.guide-meta {
+  color: #8b93a1 !important;
+  font-size: 12.5px !important;
+  border-bottom: 1px solid var(--border);
+  padding-bottom: 18px;
+  margin-bottom: 6px !important;
+}
+
+.guide ul,
+.guide ol {
+  padding-left: 22px;
+  margin: 8px 0 14px;
+}
+
+.guide li {
+  margin-bottom: 6px;
+}
+
+.guide strong {
+  color: var(--text);
+}
+
+.guide-sample {
+  margin: 18px 0;
+  padding: 16px 18px;
+  border: 1px solid var(--border);
+  border-left: 3px solid var(--accent);
+  border-radius: var(--radius);
+  background: var(--surface);
+  font-size: 14.5px;
+  color: var(--muted);
+}
+
+.guide-sample-title {
+  margin-bottom: 8px !important;
+  color: var(--text) !important;
+  font-size: 12px !important;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+}
+
+.guide-cta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin: 26px 0 6px;
+}
+
+.guide .faq-list {
+  margin-top: 14px;
+}
+
+.guide-disclaimer {
+  margin-top: 30px;
+}
+
+.guide-disclaimer h2 {
+  margin: 0 0 8px;
+  font-size: 17px;
+}
+
+/* ---------- Homepage explainer block ---------- */
+.explainer {
+  max-width: 820px;
+  margin: 0 auto;
+  padding: 28px;
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  background: #fff;
+  box-shadow: var(--shadow-sm);
+}
+
+.explainer h3 {
+  font-size: 17px;
+  margin: 20px 0 6px;
+}
+
+.explainer h3:first-child {
+  margin-top: 0;
+}
+
+.explainer p {
+  color: var(--muted);
+  font-size: 14.5px;
+}
+
+.explainer a {
+  color: #8a6100;
+  font-weight: 600;
+}
+
 /* ============================================================
    Light overrides for the shared flow pages
    (ban-type.html, payment.html, request.html)
@@ -600,9 +727,11 @@ body .plans {
   padding: 56px 20px;
 }
 
+body .section-heading h1,
 body .section-heading h2 {
   font-size: clamp(24px, 3.6vw, 34px);
   letter-spacing: -0.015em;
+  font-weight: 700;
 }
 
 body .section-heading p {
@@ -831,6 +960,23 @@ body footer span {
 
   .media-note {
     font-size: 12.5px;
+  }
+
+  .guide h2 {
+    margin-top: 28px;
+  }
+
+  .guide p,
+  .guide li {
+    font-size: 15px;
+  }
+
+  .explainer {
+    padding: 20px;
+  }
+
+  .guide-cta .btn {
+    flex: 1 1 100%;
   }
 
   .footer-row {
