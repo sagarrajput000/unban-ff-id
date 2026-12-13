@@ -1,0 +1,13 @@
+{
+  "name": "ff-id-recovery",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Free Fire ID ban check and unban request site",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js"
+  },
+  "engines": {
+    "node": ">=18"
+  }
+}

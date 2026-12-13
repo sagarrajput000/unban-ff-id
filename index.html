@@ -1,478 +1,288 @@
 <!DOCTYPE html>
-<html lang="en-IN">
-
+<html lang="en">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <link rel="icon" type="image/png" href="/favicon1.png">
+  <title>FF ID Recovery — Check ban status &amp; recover your ID</title>
+  <meta name="description" content="Check your Free Fire ban status in one tap. See the ban reason and, if your ID is banned, start an unban request.">
   <meta name="theme-color" content="#ffffff">
-
-  <title>FF ID Recovery &amp; Unban | Free Fire ID Recovery – UnbanFFID</title>
-
-  <meta
-    name="description"
-    content="UnbanFFID is an independent FF ID recovery and unban tool. It helps you recover a banned or suspended Free Fire ID by preparing an appeal for official Garena support."
-  >
-  <meta
-    name="keywords"
-    content="FF ID recovery, Free Fire ID recovery, FF ID unban, Free Fire ID unban, recover banned Free Fire ID, Garena appeal"
-  >
-
-  <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1">
-
-  <link rel="canonical" href="https://www.unbanffid.online/">
+  <link rel="icon" type="image/png" href="favicon1.png">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link
-    href="https://fonts.googleapis.com/css2?family=Titillium+Web:wght@400;600;700&display=swap"
-    rel="stylesheet"
-  >
-  <link rel="stylesheet" href="theme.css">
-
-  <meta property="og:type" content="website">
-  <meta property="og:title" content="FF ID Recovery &amp; Unban | UnbanFFID">
-  <meta
-    property="og:description"
-    content="An independent FF ID recovery and unban tool that helps you recover a banned Free Fire ID through the official Garena appeal process."
-  >
-  <meta property="og:url" content="https://www.unbanffid.online/">
-  <meta property="og:site_name" content="UnbanFFID">
-  <meta property="og:image" content="https://www.unbanffid.online/unbanffid-showcase.webp">
-  <meta property="og:image:alt" content="UnbanFFID — FF ID recovery and unban help">
-  <meta name="twitter:card" content="summary_large_image">
-  <meta name="twitter:title" content="FF ID Recovery &amp; Unban | UnbanFFID">
-  <meta
-    name="twitter:description"
-    content="Independent FF ID recovery and unban help that prepares your appeal for official Garena support."
-  >
-  <meta name="twitter:image" content="https://www.unbanffid.online/unbanffid-showcase.webp">
-
-<script type="application/ld+json">
-{
-  "@context": "https://schema.org",
-  "@type": "WebSite",
-  "name": "UnbanFFID",
-  "alternateName": "UNBANFFID",
-  "url": "https://www.unbanffid.online/",
-  "description": "Independent FF ID recovery and unban help tool for Free Fire players."
-}
-</script>
-
-<script type="application/ld+json">
-{
-  "@context": "https://schema.org",
-  "@type": "FAQPage",
-  "mainEntity": [
-    {
-      "@type": "Question",
-      "name": "What is Free Fire ID unban?",
-      "acceptedAnswer": {
-        "@type": "Answer",
-        "text": "Free Fire ID unban means asking Garena to review a suspended or banned Free Fire account and restore access to it. Players usually do this by sending an appeal to Garena support with their UID, region and the reason they believe the ban should be lifted."
-      }
-    },
-    {
-      "@type": "Question",
-      "name": "How does this tool help me unban my Free Fire ID?",
-      "acceptedAnswer": {
-        "@type": "Answer",
-        "text": "UnbanFFID helps you unban your Free Fire ID by collecting the details Garena asks for, showing you the correct appeal steps for your ban type, and helping you write a clear request. You submit that request to official Garena support yourself, and Garena decides the outcome."
-      }
-    },
-    {
-      "@type": "Question",
-      "name": "Is UnbanFFID an official Garena service?",
-      "acceptedAnswer": {
-        "@type": "Answer",
-        "text": "No. UnbanFFID is an independent help tool and is not affiliated with, endorsed by or connected to Garena. We do not have access to Garena's servers or to your game account, and we cannot change a ban on our own."
-      }
-    },
-    {
-      "@type": "Question",
-      "name": "How do I submit a Free Fire ID unban request?",
-      "acceptedAnswer": {
-        "@type": "Answer",
-        "text": "Select the ban type shown in your game, enter your Free Fire UID and account region, review the appeal text prepared for you, send the request to official Garena support, then wait for Garena's reply and check your account status."
-      }
-    },
-    {
-      "@type": "Question",
-      "name": "How long does a Free Fire unban request take?",
-      "acceptedAnswer": {
-        "@type": "Answer",
-        "text": "Reply times depend on Garena support and the reason for the ban. Some requests are answered within a few days, while others take longer. No service can promise a delivery time or a result, because the decision belongs to Garena."
-      }
-    },
-    {
-      "@type": "Question",
-      "name": "Can a permanently banned account be recovered?",
-      "acceptedAnswer": {
-        "@type": "Answer",
-        "text": "Permanent bans are the hardest to reverse and many are final, especially for cheating, fraud or repeated violations. This tool still helps you send a complete, well-written appeal, but no service can guarantee that a permanent ban will be removed."
-      }
-    },
-    {
-      "@type": "Question",
-      "name": "What should I never share while requesting help?",
-      "acceptedAnswer": {
-        "@type": "Answer",
-        "text": "Never share your Free Fire password, your OTP, your Google, Facebook or Apple login details, or any payment OTP with anyone, including this site. An appeal only needs your UID, region and the ban message."
-      }
-    }
-  ]
-}
-</script>
+  <link href="https://fonts.googleapis.com/css2?family=Titillium+Web:wght@400;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="clone.css">
 </head>
-
 <body>
 
-  <div class="announce">
-    <strong>Independent help tool</strong> · Not affiliated with or endorsed by Garena
+  <div class="session-strip">
+    <div class="session-label">Session ends in</div>
+    <div class="session-time" id="session-time" aria-live="off">
+      <span id="t-min">--</span><span class="sep">:</span><span id="t-sec">--</span>
+    </div>
+    <div class="session-note">Limited session</div>
   </div>
 
   <header class="site-header">
-    <nav class="site-nav container-x">
-      <a class="brand" href="index.html">UNBAN<span>FFID</span></a>
+    <nav class="nav container">
+      <a class="brand" href="index.html">
+        <span class="brand-mark" aria-hidden="true">
+          <svg viewBox="0 0 24 24"><path d="M12 3l8 4v5c0 5-3.5 8-8 10-4.5-2-8-5-8-10V7z"/><path d="m8.5 12 2.3 2.3 4.7-4.8"/></svg>
+        </span>
+        FF ID Recovery <small>Free Fire</small>
+      </a>
       <div class="nav-links">
-        <a href="#how-it-works">How it works</a>
-        <a href="#gallery">Gallery</a>
-        <a href="free-fire-id-unban-guide.html">Unban guide</a>
         <a href="#faq">FAQ</a>
-        <a class="nav-cta" href="ban-type.html">Start request</a>
+        <a class="btn btn-primary btn-sm" href="#check">Check ID Status</a>
       </div>
     </nav>
   </header>
 
-  <section class="hero-new">
+  <section class="hero" id="check">
     <div class="hero-inner">
-      <span class="eyebrow-new">FF ID recovery &amp; unban</span>
-      <h1 class="hero-title">FF ID <em>Recovery &amp; Unban</em> for Free Fire</h1>
-      <p class="hero-sub">
-        This tool helps you recover and unban your Free Fire ID. It walks you
-        through the official Garena appeal process for a suspended or banned
-        account and helps you keep that account secure.
+      <span class="eyebrow">Free Fire Account Recovery</span>
+      <h1>Check your ban status &amp; <em>recover your ID</em></h1>
+      <p>
+        Look up any Free Fire ID in seconds. See if the account is banned, read
+        the ban reason, and send a verified unban request when it is needed.
       </p>
-      <div class="hero-actions">
-        <a class="btn" href="ban-type.html">Recover my ID</a>
-        <a class="btn btn-ghost" href="#how-it-works">See how it works</a>
-      </div>
-      <p class="hero-note">
-        Final decision on every appeal is made by Garena. No password, OTP or
-        login detail is ever needed.
-      </p>
-    </div>
-  </section>
 
-  <section class="stats-new" aria-label="Service information">
-    <div class="stats-grid container-x">
-      <div class="stat-tile">
-        <span class="stat-icon" aria-hidden="true">
-          <svg viewBox="0 0 24 24">
-            <path d="M12 3 20 7v5c0 5-3.5 8-8 10-4.5-2-8-5-8-10V7z"/>
-            <path d="m8.5 12 2.3 2.3 4.7-4.8"/>
-          </svg>
-        </span>
-        <div>
-          <div class="stat-value">
-            <span class="count-up" data-target="122569">122569</span>
+      <div class="check-card">
+        <form class="check-form" id="check-form" novalidate>
+          <div class="field">
+            <label for="uid">Free Fire ID</label>
+            <input id="uid" name="uid" type="text" inputmode="numeric" autocomplete="off"
+                   pattern="[0-9]{6,15}" maxlength="15" placeholder="Enter your Free Fire ID (e.g. 100000001)" required>
           </div>
-          <div class="stat-label">IDs Recovered</div>
-        </div>
-      </div>
+          <button class="btn btn-primary" id="check-btn" type="submit">Check ID Status</button>
+        </form>
+        <p class="check-hint">Only the numeric player ID is needed. Never share your password or OTP.</p>
+        <p class="form-error" id="check-error" role="alert" hidden></p>
 
-      <div class="stat-tile">
-        <span class="stat-icon" aria-hidden="true">
-          <svg viewBox="0 0 24 24">
-            <path d="M20 10c0 5-8 11-8 11S4 15 4 10a8 8 0 1 1 16 0z"/>
-            <circle cx="12" cy="10" r="2.5"/>
-          </svg>
-        </span>
-        <div>
-          <div class="stat-value">India</div>
-          <div class="stat-label">Region served</div>
-        </div>
-      </div>
+        <div class="result" id="result" aria-live="polite">
+          <div class="result-head">
+            <div>
+              <div class="result-id" id="r-id">—</div>
+              <div class="check-hint" id="r-source">Checked just now</div>
+            </div>
+            <span class="result-status" id="r-status">—</span>
+          </div>
 
-      <div class="stat-tile">
-        <span class="stat-icon" aria-hidden="true">
-          <svg viewBox="0 0 24 24">
-            <path d="M6 7h12a3 3 0 0 1 2.8 2l1 6a2 2 0 0 1-3.2 2l-3-2H8l-3 2a2 2 0 0 1-3.2-2l1-6A3 3 0 0 1 6 7z"/>
-            <path d="M7 10v4M5 12h4M16 11h.01M18 13h.01"/>
-          </svg>
-        </span>
-        <div>
-          <div class="stat-value">Free Fire</div>
-          <div class="stat-label">Free Fire &amp; MAX</div>
+          <dl class="result-grid" id="r-grid">
+            <div><dt>Ban reason</dt><dd id="r-reason">—</dd></div>
+            <div><dt>Ban period</dt><dd id="r-period">—</dd></div>
+            <div><dt>Server check</dt><dd id="r-note">—</dd></div>
+          </dl>
+
+          <div class="notice green" id="r-clean" hidden>
+            <span aria-hidden="true">✓</span>
+            <span>This account is not showing as banned. No action needed.</span>
+          </div>
+
+          <div class="unban-box" id="unban-box" hidden>
+            <div class="price-row">
+              <span class="price-now" id="r-fee">₹299</span>
+              <span class="price-old" id="r-fee-before">₹1000</span>
+            </div>
+            <p class="fee-note" id="r-fee-note">After the fee payment, your unban request is queued for review.</p>
+            <button class="btn btn-danger" id="unban-btn" type="button">Unban your account</button>
+          </div>
+
+          <div class="notice slate" id="r-disclaimer">
+            <span aria-hidden="true">ⓘ</span>
+            <span>We are an independent support service. Not affiliated with or endorsed by Garena or Free Fire.</span>
+          </div>
+
+          <!-- Step 2: unban request form -->
+          <div class="flow" id="flow-form">
+            <div class="flow-head">
+              <span class="flow-step">Step 1 of 2 · Request details</span>
+              <button class="btn btn-ghost btn-sm" type="button" data-close="flow-form">Cancel</button>
+            </div>
+            <h3>Confirm your account</h3>
+            <p class="lead">We use these details only to send you updates about this request.</p>
+            <form class="form-grid" id="request-form">
+              <div class="form-row">
+                <div>
+                  <label for="req-uid">Free Fire ID</label>
+                  <input id="req-uid" name="uid" type="text" readonly>
+                </div>
+                <div>
+                  <label for="req-region">Region</label>
+                  <select id="req-region" name="region" required>
+                    <option value="India">India</option>
+                    <option value="Bangladesh">Bangladesh</option>
+                    <option value="Pakistan">Pakistan</option>
+                    <option value="Indonesia">Indonesia</option>
+                    <option value="Brazil">Brazil</option>
+                    <option value="Middle East">Middle East</option>
+                    <option value="Other">Other</option>
+                  </select>
+                </div>
+              </div>
+              <div>
+                <label for="req-email">Email for updates</label>
+                <input id="req-email" name="email" type="email" placeholder="you@example.com" required>
+              </div>
+              <div>
+                <label for="req-message">What happened? (optional)</label>
+                <textarea id="req-message" name="message" rows="3" maxlength="300" placeholder="Tell us in one or two lines."></textarea>
+              </div>
+              <button class="btn btn-primary" type="submit">Continue to payment</button>
+            </form>
+          </div>
+
+          <!-- Step 3: payment -->
+          <div class="flow" id="flow-pay">
+            <div class="flow-head">
+              <span class="flow-step">Step 2 of 2 · Payment</span>
+              <button class="btn btn-ghost btn-sm" type="button" data-close="flow-pay">Back</button>
+            </div>
+            <h3>Pay and confirm</h3>
+            <p class="lead">Scan the QR or pay with any UPI app. Then enter the UTR number.</p>
+
+            <div class="qr-wrap">
+              <div class="pay-amount" id="pay-amount">₹299</div>
+              <img src="assests/paymentqr.jpg" alt="UPI payment QR code">
+              <small>Scan with any UPI app</small>
+            </div>
+
+            <div class="order-line"><span>Free Fire ID</span><strong id="pay-uid">—</strong></div>
+            <div class="order-line"><span>Service</span><strong>Unban request</strong></div>
+            <div class="order-line"><span>Amount</span><strong id="pay-total">₹299</strong></div>
+
+            <a class="btn btn-primary" id="upi-btn" href="#" style="margin-top:14px;">Pay via UPI app</a>
+
+            <form id="pay-form" style="margin-top:12px;">
+              <div>
+                <label for="utr">UTR / transaction reference (12 digits)</label>
+                <input id="utr" name="utr" type="text" inputmode="numeric" maxlength="12" placeholder="Enter 12-digit UTR" autocomplete="off" required>
+              </div>
+              <button class="btn btn-danger" type="submit">Done payment</button>
+            </form>
+            <p class="check-hint" style="margin-top:10px;">
+              A UTR is checked against the payment record before the request is submitted.
+            </p>
+          </div>
+
+          <!-- Step 4: done -->
+          <div class="flow" id="flow-done">
+            <div class="done">
+              <h4>Request submitted</h4>
+              <p>Your unban request is in review. Keep this reference to check the status.</p>
+              <div class="case-ref" id="case-ref">—</div>
+            </div>
+            <button class="btn btn-ghost" type="button" id="reset-btn" style="margin-top:14px;">Check another ID</button>
+          </div>
         </div>
       </div>
     </div>
   </section>
 
-  <main>
-    <section class="section-new" id="how-it-works">
-      <div class="container-x">
-        <div class="section-head">
-          <span class="eyebrow-new">Three simple steps</span>
-          <h2>How this tool helps you recover and unban your Free Fire ID</h2>
-          <p>
-            No shortcuts and no false promises — just a complete, well-written
-            appeal that you send to official Garena support.
-          </p>
-        </div>
-
-        <div class="card-grid-3">
-          <article class="feature-card">
-            <span class="step-index">01</span>
-            <h3>Select your ban type</h3>
-            <p>Choose the ban message shown in your game, temporary or permanent, so the right appeal is prepared.</p>
-          </article>
-
-          <article class="feature-card">
-            <span class="step-index">02</span>
-            <h3>Add UID and region</h3>
-            <p>Enter only your Free Fire UID and account region. No password, OTP or social login is requested.</p>
-          </article>
-
-          <article class="feature-card">
-            <span class="step-index">03</span>
-            <h3>Send it to Garena</h3>
-            <p>Review the prepared appeal and submit it to official Garena support, then track the status of your request.</p>
-          </article>
-        </div>
+  <section class="section" id="videos">
+    <div class="container">
+      <div class="section-head">
+        <h2>Support videos</h2>
+        <p>Official Free Fire videos on anti-hack rules and matchmaking.</p>
       </div>
-    </section>
-
-    <section class="section-new" aria-labelledby="ban-types-heading">
-      <div class="container-x">
-        <div class="section-head">
-          <span class="eyebrow-new">Know your case</span>
-          <h2 id="ban-types-heading">Free Fire ban types, explained</h2>
-          <p>
-            The message you see in the game decides which appeal you need. Here
-            is what each one usually means before you start a request.
-          </p>
-        </div>
-
-        <div class="explainer">
-          <h3>Temporary ban</h3>
-          <p>
-            A limited-time suspension. Your account is blocked for a set number
-            of days and then reviewed. A short appeal with your UID and the ban
-            message is usually enough.
-          </p>
-
-          <h3>Permanent ban</h3>
-          <p>
-            The account is blocked without an end date. These are the hardest
-            cases to reverse, and cheating or fraud-related bans are often
-            final. You can still send a factual appeal to Garena support.
-          </p>
-
-          <h3>Device or IP ban</h3>
-          <p>
-            The block is on your device or network rather than one account.
-            Creating a new ID does not fix it, and the appeal has to mention the
-            device-level message.
-          </p>
-
-          <p>
-            Full walkthrough, including a sample appeal message and a timeline:
-            <a href="free-fire-id-unban-guide.html">Free Fire ID unban kaise kare — step by step guide</a>.
-          </p>
-        </div>
+      <div class="video-grid">
+        <a class="video-card" href="https://www.youtube.com/watch?v=HiT_BGam61s" target="_blank" rel="noopener">
+          <span class="video-thumb">
+            <img src="https://img.youtube.com/vi/HiT_BGam61s/hqdefault.jpg" alt="2022 Antihack Mid-year Review" loading="lazy">
+            <span class="play-badge" aria-hidden="true">▶</span>
+          </span>
+          <span class="title">2022 Antihack Mid-year Review | Free Fire Official</span>
+        </a>
+        <a class="video-card" href="https://www.youtube.com/watch?v=YT-TVmpTMEY" target="_blank" rel="noopener">
+          <span class="video-thumb">
+            <img src="https://img.youtube.com/vi/YT-TVmpTMEY/hqdefault.jpg" alt="Operation Laura annual review" loading="lazy">
+            <span class="play-badge" aria-hidden="true">▶</span>
+          </span>
+          <span class="title">Operation Laura: 2021 Anti-Hack Annual Review | Free Fire Official</span>
+        </a>
+        <a class="video-card" href="https://www.youtube.com/watch?v=Ui_lzYMTqQc" target="_blank" rel="noopener">
+          <span class="video-thumb">
+            <img src="https://img.youtube.com/vi/Ui_lzYMTqQc/hqdefault.jpg" alt="Matchmaking strategy adjustment" loading="lazy">
+            <span class="play-badge" aria-hidden="true">▶</span>
+          </span>
+          <span class="title">Matchmaking Strategy Adjustment | Free Fire Official</span>
+        </a>
       </div>
-    </section>
+    </div>
+  </section>
 
-    <section class="section-new" id="gallery">
-      <div class="container-x">
-        <div class="section-head">
-          <span class="eyebrow-new">Gallery</span>
-          <h2>What a Free Fire ban and appeal look like</h2>
-          <p>Illustrative visuals from the site. They do not verify or promise any account recovery.</p>
-        </div>
-
-        <div class="media-grid">
-          <figure class="media-card">
-            <picture>
-              <source srcset="ban-example.webp" type="image/webp">
-              <img
-                src="ban-example.png"
-                alt="Example of a Free Fire account suspension message"
-                loading="lazy"
-                decoding="async"
-                width="1400"
-                height="788"
-              >
-            </picture>
-            <figcaption>
-              <strong>Account suspension example</strong>
-              Your status and ban reason may look different. This tool prepares the appeal for your case.
-            </figcaption>
-          </figure>
-
-          <figure class="media-card">
-            <picture>
-              <source srcset="unbanffid-showcase.webp" type="image/webp">
-              <img
-                src="unbanffid-showcase.png"
-                alt="UnbanFFID website showcase graphic"
-                loading="lazy"
-                decoding="async"
-                width="1400"
-                height="788"
-              >
-            </picture>
-            <figcaption>
-              <strong>UnbanFFID website showcase</strong>
-              A look at the appeal flow you follow before sending anything to Garena support.
-            </figcaption>
-          </figure>
-
-          <figure class="media-card">
-            <picture>
-              <source srcset="unban-success-demo.webp" type="image/webp">
-              <img
-                src="unban-success-demo.png"
-                alt="Illustrative Free Fire account unban success graphic"
-                loading="lazy"
-                decoding="async"
-                width="1400"
-                height="700"
-              >
-            </picture>
-            <figcaption>
-              <strong>Unban success — illustrative concept</strong>
-              Restored access is always decided by Garena, not by this tool.
-            </figcaption>
-          </figure>
-        </div>
-
-        <div class="media-note">
-          <span class="note-icon">ⓘ</span>
-          <p>
-            These images are illustrative examples, not a live account status
-            check. For account-specific help, this tool walks you through the
-            Free Fire ID unban request step by step.
-          </p>
-        </div>
+  <section class="section alt">
+    <div class="container">
+      <div class="card-grid">
+        <article class="feature">
+          <span class="feature-icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24"><path d="M12 3l8 4v5c0 5-3.5 8-8 10-4.5-2-8-5-8-10V7z"/><path d="m8.5 12 2.3 2.3 4.7-4.8"/></svg>
+          </span>
+          <h3>Server-verified</h3>
+          <p>Every ID check runs on our server, so the ban status comes from a fresh lookup, not a saved copy.</p>
+        </article>
+        <article class="feature">
+          <span class="feature-icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24"><rect x="4" y="10" width="16" height="10" rx="2"/><path d="M8 10V7a4 4 0 0 1 8 0v3"/></svg>
+          </span>
+          <h3>Encrypted &amp; private</h3>
+          <p>We store only your Free Fire ID, email and request status. We never ask for your password or OTP.</p>
+        </article>
+        <article class="feature">
+          <span class="feature-icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24"><path d="M4 6h16M4 12h16M4 18h10"/></svg>
+          </span>
+          <h3>Transparent status</h3>
+          <p>Check the same ID again at any time to see the current state: clean, banned or under review.</p>
+        </article>
       </div>
-    </section>
+    </div>
+  </section>
 
-    <section class="section-new">
-      <div class="container-x">
-        <div class="info-block">
-          <h2>Important information</h2>
-          <p>
-            UnbanFFID is an independent tool and is not affiliated with or
-            endorsed by Garena. This tool helps you unban your Free Fire ID by
-            preparing and submitting an appeal through official Garena support.
-            It cannot unlock an account by itself, and reinstatement is always
-            decided by Garena.
-          </p>
-        </div>
+  <section class="section" id="faq">
+    <div class="container">
+      <div class="section-head">
+        <h2>Frequently asked questions</h2>
+        <p>What the check does, and what happens after a request.</p>
       </div>
-    </section>
-
-    <section class="section-new faq-new" id="faq">
-      <div class="container-x">
-        <div class="section-head">
-          <span class="eyebrow-new">Help center</span>
-          <h2>Free Fire ID Unban — Frequently Asked Questions</h2>
-          <p>What this tool does, and how to use it to unban your Free Fire ID.</p>
-        </div>
-
-        <div class="faq-list">
-          <details class="faq-item">
-            <summary>What is Free Fire ID unban?</summary>
-            <div class="faq-answer">
-              <p>Free Fire ID unban means asking Garena to review a suspended or banned Free Fire account and restore access to it. Players usually do this by sending an appeal to Garena support with their UID, region and the reason they believe the ban should be lifted.</p>
-            </div>
-          </details>
-
-          <details class="faq-item">
-            <summary>How does this tool help me unban my Free Fire ID?</summary>
-            <div class="faq-answer">
-              <p>UnbanFFID helps you unban your Free Fire ID by collecting the details Garena asks for, showing you the correct appeal steps for your ban type, and helping you write a clear request. You submit that request to official Garena support yourself, and Garena decides the outcome.</p>
-            </div>
-          </details>
-
-          <details class="faq-item">
-            <summary>Is UnbanFFID an official Garena service?</summary>
-            <div class="faq-answer">
-              <p>No. UnbanFFID is an independent help tool and is not affiliated with, endorsed by or connected to Garena. We do not have access to Garena's servers or to your game account, and we cannot change a ban on our own.</p>
-            </div>
-          </details>
-
-          <details class="faq-item">
-            <summary>How do I submit a Free Fire ID unban request?</summary>
-            <div class="faq-answer">
-              <ol>
-                <li>Select the ban type shown in your game.</li>
-                <li>Enter your Free Fire UID and your account region.</li>
-                <li>Review the appeal text prepared for you.</li>
-                <li>Send the request to official Garena support.</li>
-                <li>Wait for Garena's reply and check your account status.</li>
-              </ol>
-            </div>
-          </details>
-
-          <details class="faq-item">
-            <summary>How long does a Free Fire unban request take?</summary>
-            <div class="faq-answer">
-              <p>Reply times depend on Garena support and the reason for the ban. Some requests are answered within a few days, while others take longer. We cannot promise a delivery time or a result, because the decision belongs to Garena.</p>
-            </div>
-          </details>
-
-          <details class="faq-item">
-            <summary>Can a permanently banned account be recovered?</summary>
-            <div class="faq-answer">
-              <p>Permanent bans are the hardest to reverse and many are final, especially for cheating, fraud or repeated violations. This tool still helps you send a complete, well-written appeal, but no service can guarantee that a permanent ban will be removed.</p>
-            </div>
-          </details>
-
-          <details class="faq-item">
-            <summary>What should I never share while requesting help?</summary>
-            <div class="faq-answer">
-              <p>Never share your Free Fire password, your OTP, your Google, Facebook or Apple login details, or any payment OTP with anyone, including this site. An appeal only needs your UID, region and the ban message.</p>
-            </div>
-          </details>
-
-          <details class="faq-item">
-            <summary>Free Fire ID unban kaise kare (Hindi guide)</summary>
-            <div class="faq-answer">
-              <p>Agar aapka Free Fire ID ban ho gaya hai, to is site par apna UID aur region daaliye. Tool aapko Garena support ke liye sahi appeal steps dikhayega. Fan-off karke official Garena support par request bhejein. Account unlock hoga ya nahi, yeh faisla sirf Garena karega.</p>
-            </div>
-          </details>
-
-          <details class="faq-item">
-            <summary>What does the fee cover?</summary>
-            <div class="faq-answer">
-              <p>The fee covers preparing your appeal and guiding you through the request. It is not a payment to Garena, and it does not buy a guaranteed unban. The price is shown before you pay, and nothing else is charged afterwards.</p>
-            </div>
-          </details>
-        </div>
+      <div class="faq">
+        <details>
+          <summary>How do I check if my Free Fire ID is banned?</summary>
+          <div class="answer">Enter your numeric Free Fire ID in the box at the top and tap “Check ID Status”. The page shows the status and, if the account is banned, the ban reason and period.</div>
+        </details>
+        <details>
+          <summary>What does the unban request do?</summary>
+          <div class="answer">For a banned account that allows requests, you can send an unban request. After the payment is checked, the request is queued for review. Sending a request does not guarantee that the account is unbanned.</div>
+        </details>
+        <details>
+          <summary>Is my payment secure?</summary>
+          <div class="answer">Payment goes to a UPI account shown on the payment step. We check the UTR reference before the request is marked as submitted. A browser redirect alone never confirms a payment.</div>
+        </details>
+        <details>
+          <summary>How long does the review take?</summary>
+          <div class="answer">Review times change. Check the same ID again at any time to see the latest status.</div>
+        </details>
+        <details>
+          <summary>Are you affiliated with Garena or Free Fire?</summary>
+          <div class="answer">No. This is an independent support service. We are not affiliated with, endorsed by or sponsored by Garena or Free Fire.</div>
+        </details>
       </div>
-    </section>
-  </main>
+    </div>
+  </section>
 
   <footer class="site-footer">
-    <div class="container-x">
-      <div class="footer-row">
-        <a class="brand" href="index.html">UNBAN<span>FFID</span></a>
+    <div class="container">
+      <div class="footer-inner">
+        <a class="brand" href="index.html">FF ID Recovery</a>
         <div class="footer-links">
-          <a href="#how-it-works">How it works</a>
-          <a href="free-fire-id-unban-guide.html">Unban guide</a>
+          <a href="#videos">Videos</a>
           <a href="#faq">FAQ</a>
-          <a href="ban-type.html">Start request</a>
+          <a href="#check">Check ID Status</a>
         </div>
       </div>
-      <p class="footer-disclaimer">
-        © 2026 UnbanFFID · Independent support tool, not affiliated with or
-        endorsed by Garena or Free Fire.
-      </p>
+      <p class="footer-note">© 2026 FF ID Recovery · Independent support service. Not affiliated with or endorsed by Garena or Free Fire.</p>
     </div>
   </footer>
 
-  <script src="script.js" defer></script>
+  <script src="app.js" defer></script>
 </body>
 </html>
